@@ -7,6 +7,7 @@ public class Vehicle {
   private String licensePlate;
   private VehicleType vehicleType;
 
+
   public enum VehicleType {
     BIKE, CAR, TRUCK, EV
   }

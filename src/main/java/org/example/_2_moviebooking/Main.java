@@ -1,8 +1,13 @@
 package org.example._2_moviebooking;
 
 import java.time.LocalDateTime;
-import java.util.*;
-import java.util.concurrent.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
@@ -234,11 +239,12 @@ public class Main {
 
         public SeatLockManager(long defaultTtlMs) {
             this.defaultTtlMs = defaultTtlMs;
-            // background cleanup
+            // background cleanup. If we dont use a daemon thread, the main app won't stop until we shutdown this ses manually
+            //because its daemon, it shuts down automatically when the demo ends
             ScheduledExecutorService ses = Executors.newSingleThreadScheduledExecutor(r -> {
                 Thread t = new Thread(r, "SeatLock-Cleanup"); t.setDaemon(true); return t;
             });
-            ses.scheduleAtFixedRate(this::cleanupExpired, 1, 1, TimeUnit.SECONDS);
+            ses.scheduleWithFixedDelay(this::cleanupExpired, 1, 1, TimeUnit.SECONDS);
         }
 
         public boolean tryLock(int showId, int seatId, int userId) {

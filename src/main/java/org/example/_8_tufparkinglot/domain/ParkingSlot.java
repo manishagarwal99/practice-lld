@@ -7,6 +7,7 @@ public class ParkingSlot {
   private final Vehicle.VehicleType slotType;
   private boolean isOccupied;
   private final int floorNumber;
+//  private final List<Vehicle> parkedBikes = new ArrayList<>(); // For 4-bike rule
 
   public ParkingSlot(Vehicle.VehicleType slotType, int floorNumber) {
     this.id = UUID.randomUUID();
@@ -14,6 +15,19 @@ public class ParkingSlot {
     this.isOccupied = false;
     this.floorNumber = floorNumber;
   }
+
+//  public boolean canAddBike() {
+//    // Can add bike if it's a CAR spot with < 4 bikes and no actual car
+//    return slotType == Vehicle.VehicleType.CAR && !isOccupied && parkedBikes.size() < 4;
+//  }
+//
+//  public void parkVehicle(Vehicle v) {
+//    if (v.getVehicleType() == Vehicle.VehicleType.BIKE && slotType == Vehicle.VehicleType.CAR) {
+//      parkedBikes.add(v);
+//    } else {
+//      this.isOccupied = true;
+//    }
+//  }
 
   // Getters and Setters
   public UUID getId() {

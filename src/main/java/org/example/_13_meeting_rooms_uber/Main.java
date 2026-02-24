@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.PriorityQueue;
 import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.UUID;
@@ -20,10 +21,10 @@ public class Main {
 //    After storing the meeting, we have to store audit logs for each room.
 //    We have to delete audit logs after x days.
 //
-//    Follow-up questions were that rooms will have capactiy constraints
-//    so that we have to check if we can organise meeting with given capacity.
+//    Follow-up questions were that rooms will have capacity constraints
+//    so that we have to check if we can organize a meeting with given capacity.
 //
-//    Also we have to minimise spillage of free time while sceduling meetings.
+//    Also, we have to minimize spillage of free time while scheduling meetings.
 //    Spillage eg: if room1 is free from 9-10 am and room2 is free from 9am - 12pm and
 //    if a meeting comes for 9-10 am then we should assign it to room1 as room1 will be booked for day .
 //
@@ -40,7 +41,6 @@ public class Main {
 
     class Room {
         int id;
-        boolean isActive;
         int capacity;
         //we want to merge intervals efficiently hence using tree set
         final TreeSet<TimeSlot> availableTimes = new TreeSet<>();
@@ -122,15 +122,16 @@ public class Main {
                 res.add(new TimeSlot(bookEnd, original.endTime));
             }
             return res;
+
         }
 
         //we can also use Treeset on duration. but that is useful for best fit.
         // it wont help us in merging intervals efficiently
-//        PriorityQueue<TimeSlot> pq = new PriorityQueue<>((a, b) -> {
-//            int durationA = a.endTime - a.startTime;
-//            int durationB = b.endTime - b.startTime;
-//            return Integer.compare(durationA, durationB); // Min-heap: shortest duration first
-//        });
+        PriorityQueue<TimeSlot> pq = new PriorityQueue<>((a, b) -> {
+            int durationA = a.endTime - a.startTime;
+            int durationB = b.endTime - b.startTime;
+            return Integer.compare(durationA, durationB); // Min-heap: shortest duration first
+        });
     }
 
     class TimeSlot implements Comparable<TimeSlot> {

@@ -7,6 +7,12 @@ public class ScheduledTask implements Comparable<ScheduledTask> {
     public final long delay;
     public final ScheduleType type;
 
+    // Who is waiting for ME to finish?
+    //private final List<ScheduledTask> dependents = new CopyOnWriteArrayList<>();
+
+    // How many tasks am I waiting for?
+    //private final AtomicInteger remainingDependencies = new AtomicInteger(0);
+
     public ScheduledTask(Runnable task, long nextExecutionTime, long period, long delay, ScheduleType type) {
         this.task = task;
         this.nextExecutionTime = nextExecutionTime;

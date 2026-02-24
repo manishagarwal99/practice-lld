@@ -26,7 +26,10 @@ public class EntryController {
       // Create vehicle
       Vehicle vehicle = new Vehicle(licensePlate, vehicleType);
       System.out.println("[CONTROLLER] Vehicle created: " + vehicle.getId());
-
+//      ParkingSlot slot = strategy.findSlot(floors, vehicle);
+//      if (slot == null) {
+//        throw new RuntimeException("Parking Full for type: " + vehicle.getVehicleType());
+//      }
       // Allocate slot
       Optional<UUID> slotId = slotService.allocateSlot(vehicleType)
           .map(ParkingSlot::getId);
